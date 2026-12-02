@@ -1,0 +1,25 @@
+# Stack produksi e-Bayar di server app-ebayar-01 (rilis 1.0, Agustus 2026).
+# Operator Pusdatin menjalankan: docker compose -f deploy/compose.yml up -d
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ebayar
+      POSTGRES_PASSWORD: ebayar-dev
+      POSTGRES_DB: ebayar
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../migrations:/docker-entrypoint-initdb.d:ro
+
+  api:
+    build: ..
+    image: ebayar-api:latest
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

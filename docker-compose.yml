@@ -1,0 +1,10 @@
+# PostgreSQL lokal untuk development dan test. Bukan untuk produksi (lihat deploy/).
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_USER: ebayar
+      POSTGRES_PASSWORD: ebayar-dev
+      POSTGRES_DB: ebayar
+    ports:
+      - "127.0.0.1:5435:5432"
